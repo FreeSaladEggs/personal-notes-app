@@ -1,0 +1,27 @@
+.navbar {
+  background: white;
+  padding: 15px 25px;
+  margin-bottom: 25px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.06);
+}
+
+.nav-links a {
+  margin-left: 15px;
+  font-weight: 500;
+}
+
+.contact-box {
+  background: #eef0ff;
+  padding: 25px;
+  border-radius: 12px;
+  margin-top: 40px;
+}
+
+.contact-box h2 {
+  margin-bottom: 12px;
+  font-size: 22px;
+}

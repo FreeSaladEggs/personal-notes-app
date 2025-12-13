@@ -1,0 +1,60 @@
+import { useState } from "react";
+import "../create.css";
+import "../footer.css";
+
+function CreatePost() {
+  const [title, setTitle] = useState("");
+  const [content, setContent] = useState("");
+
+  const token = localStorage.getItem("token");
+
+  if (!token) return <h2>Unauthorized</h2>;
+
+  const create = async (e) => {
+    e.preventDefault();
+
+    await fetch("http://localhost:5000/posts", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + token,
+      },
+      body: JSON.stringify({ title, content }),
+    });
+
+    window.location.href = "/";
+  };
+
+  return (
+    <main className="main-content">
+      <div className="create-post-card">
+        <h1 className="create-post-title">Create Post</h1>
+        <form onSubmit={create} className="create-form">
+          <div>
+            <label className="form-label">Title</label>
+            <input
+              type="text"
+              placeholder="Post title"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              className="form-input"
+            />
+          </div>
+          <div>
+            <label className="form-label">Content</label>
+            <textarea
+              placeholder="Content..."
+              rows="8"
+              value={content}
+              onChange={(e) => setContent(e.target.value)}
+              className="form-input form-textarea"
+            />
+          </div>
+          <button type="submit" className="create-button">Create</button>
+        </form>
+      </div>
+    </main>
+  );
+}
+
+export default CreatePost;
